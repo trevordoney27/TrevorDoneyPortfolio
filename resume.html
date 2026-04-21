@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume — Trevor Doney</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --navy: #0a1f44; --gold: #b8963e; --off-white: #fafaf7; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--off-white); color: var(--navy); }
+    .navbar { background: #fff !important; border-bottom: 1px solid rgba(10,31,68,.1); box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+    .navbar-brand { font-family: 'Cormorant Garamond', serif; color: var(--navy) !important; font-size: 1.6rem; font-weight: 700; }
+    .nav-link { color: var(--navy) !important; font-size: .82rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; padding: .5rem 1.2rem !important; transition: color .2s; }
+    .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+
+    .resume-header {
+      background: var(--navy);
+      padding: 4rem 0 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .resume-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .headshot {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .resume-name { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: #fff; font-weight: 700; line-height: 1; margin-bottom: .3rem; }
+    .resume-title-line { color: var(--gold); font-size: .75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
+    .contact-link { color: rgba(255,255,255,.65); font-size: .82rem; text-decoration: none; margin-right: 1.5rem; }
+    .contact-link:hover { color: var(--gold); }
+
+    .resume-body { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .section-block { margin-bottom: 3rem; }
+    .section-block h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      letter-spacing: 1px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: .4rem;
+      margin-bottom: 1.5rem;
+    }
+    .entry { margin-bottom: 1.8rem; }
+    .entry-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .3rem; margin-bottom: .5rem; }
+    .entry-title { font-weight: 700; font-size: 1rem; color: var(--navy); }
+    .entry-org { font-size: .8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+    .entry-date { font-size: .78rem; color: #888; }
+    .entry-location { font-size: .78rem; color: #aaa; }
+    .entry ul { margin: .5rem 0 0 1rem; padding: 0; }
+    .entry ul li { font-size: .88rem; color: #444; margin-bottom: .35rem; line-height: 1.6; font-weight: 300; }
+    .skill-tag { display: inline-block; border: 1px solid rgba(10,31,68,.2); color: var(--navy); font-size: .72rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; padding: .4rem 1rem; margin: .25rem; }
+    footer { background: var(--navy); color: rgba(255,255,255,.4); font-size: .8rem; padding: 2rem 0; text-align: center; }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Trevor Doney</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="resume.html">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="baseball.html">Baseball</a></li>
+          <li class="nav-item"><a class="nav-link" href="game.html">Game</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="resume-header">
+    <div class="container">
+      <div class="d-flex align-items-center gap-4 flex-wrap">
+        <img src="Trevor_Headshot.png" alt="Trevor Doney" class="headshot"/>
+        <div>
+          <div class="resume-title-line">BYU Marriott School of Business</div>
+          <h1 class="resume-name">Trevor Doney</h1>
+          <div class="mt-2">
+            <a href="tel:9496728646" class="contact-link">(949) 672-8646</a>
+            <a href="mailto:trevor.doney27@gmail.com" class="contact-link">trevor.doney27@gmail.com</a>
+            <a href="https://www.linkedin.com/in/trevor-doney" target="_blank" class="contact-link">linkedin.com/in/trevor-doney</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resume-body">
+
+    <div class="section-block">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <div><div class="entry-title">Brigham Young University – Marriott School of Business</div><div class="entry-org">Bachelor of Science in Pre-Business</div></div>
+          <div class="text-end"><div class="entry-date">June 2022 – April 2028</div><div class="entry-location">Provo, UT</div></div>
+        </div>
+        <ul>
+          <li>Relevant Coursework: Economics, Accounting, Finance, Marketing, &amp; Information Systems</li>
+          <li>Building foundation in Marriott School prerequisites in preparation for the Strategic Management program</li>
+          <li>Member, Corporate Strategy Association</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <div><div class="entry-title">Incoming Private Equity Intern</div><div class="entry-org">Sweetwater Private Equity</div></div>
+          <div class="text-end"><div class="entry-date">Jun 2026 – Aug 2026</div><div class="entry-location">Encinitas, CA</div></div>
+        </div>
+        <ul>
+          <li>Conduct market, industry, and company research to support investment sourcing and evaluation</li>
+          <li>Assist in due diligence on live deals, including analysis of financials, competitive positioning, and growth drivers</li>
+          <li>Support financial analysis and contribute to investment memos and internal reports</li>
+          <li>Develop charts, graphs, and presentation materials for investment discussions</li>
+          <li>Maintain and organize deal pipeline data and internal databases</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-header">
+          <div><div class="entry-title">Strategy Intern</div><div class="entry-org">Custom Cleats</div></div>
+          <div class="text-end"><div class="entry-date">Aug 2025 – Jan 2026</div><div class="entry-location">Remote</div></div>
+        </div>
+        <ul>
+          <li>Developed an automated Excel program to track and evaluate sales and marketing opportunities across 300+ NCAA Division I programs, reducing manual analysis time by 30–40%</li>
+          <li>Led creation and execution of 5+ targeted marketing campaigns for a consumer product launch</li>
+          <li>Synthesized complex analyses into executive-ready insights influencing profitability decisions</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-header">
+          <div><div class="entry-title">Intern</div><div class="entry-org">ABC Construction and Real Estate</div></div>
+          <div class="text-end"><div class="entry-date">Jun 2025 – Aug 2025</div><div class="entry-location">Los Angeles, CA</div></div>
+        </div>
+        <ul>
+          <li>Conducted market and financial analysis to evaluate feasibility of 25+ new real estate development opportunities</li>
+          <li>Built financial models to assess costs, revenues, and investment returns for up to 7-figure projects</li>
+          <li>Created a comprehensive business model and risk analysis for a high-revenue redevelopment project following the Altadena wildfire</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2>Leadership &amp; Service</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <div><div class="entry-title">Player – NCAA Division I Baseball</div><div class="entry-org">BYU Cougars Baseball</div></div>
+          <div class="text-end"><div class="entry-date">June 2022 – May 2023</div><div class="entry-location">Provo, UT</div></div>
+        </div>
+        <ul>
+          <li>Competed at the NCAA Division I level while balancing demanding academic and athletic commitments</li>
+          <li>Developed discipline, teamwork, and resilience in a high-performance, results-driven environment</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-header">
+          <div><div class="entry-title">Volunteer Representative</div><div class="entry-org">The Church of Jesus Christ of Latter-day Saints</div></div>
+          <div class="text-end"><div class="entry-date">June 2023 – June 2025</div><div class="entry-location">Buenos Aires, Argentina</div></div>
+        </div>
+        <ul>
+          <li>Served full-time in leadership and service roles in a cross-cultural environment</li>
+          <li>Achieved professional fluency in Spanish through daily immersion, teaching, and public speaking</li>
+          <li>Trained and mentored new volunteers, overseeing small teams and improving performance through coaching</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2>Skills &amp; Interests</h2>
+      <div class="mb-3">
+        <span class="skill-tag">Spanish (Fluent)</span><span class="skill-tag">Financial Modeling</span><span class="skill-tag">Market Research</span><span class="skill-tag">Private Equity</span><span class="skill-tag">Excel / Automation</span><span class="skill-tag">Strategic Analysis</span><span class="skill-tag">Investment Memos</span><span class="skill-tag">Real Estate</span><span class="skill-tag">Leadership</span><span class="skill-tag">Public Speaking</span>
+      </div>
+      <p style="font-size:.88rem;color:#555;font-weight:300;line-height:1.8;">
+        <strong>Humanitarian:</strong> Service trips to Nepal, Belize, Mexico, and the Dominican Republic<br>
+        <strong>Sports:</strong> Collegiate athletic experience in baseball; surfing, camping, fishing<br>
+        <strong>Interests:</strong> Private equity, strategy, baseball analytics
+      </p>
+    </div>
+
+  </div>
+
+  <footer><p>© 2026 Trevor Doney &nbsp;·&nbsp; <a href="mailto:trevor.doney27@gmail.com">trevor.doney27@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/trevor-doney" target="_blank">LinkedIn</a></p></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

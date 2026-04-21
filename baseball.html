@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Baseball — Trevor Doney</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="baseball-style.css"/>
+</head>
+<body>
+
+  <nav id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="#top">Baseball</a>
+    <a href="#trout">Mike Trout</a>
+    <a href="#video">Video</a>
+    <a href="#tableau">Stats Viz</a>
+    <a href="game.html">Game</a>
+  </nav>
+
+  <a id="top"></a>
+
+  <div id="hero">
+    <h1>America's Game</h1>
+    <p class="hero-sub">A Love Letter to Baseball</p>
+    <p class="hero-body">
+      Baseball is more than a sport — it's a way of life. From Little League diamonds to the Big Leagues,
+      from WAR and OPS+ to the crack of the bat on a summer evening, this page celebrates the greatest
+      game ever played — and the greatest player to ever play it.
+    </p>
+  </div>
+
+  <div id="main-content">
+
+    <h2 class="section-heading">Why Baseball?</h2>
+    <p>Baseball has a unique grip on the American soul. Unlike other sports, it has no clock — you have to earn every out, every run, every victory. It's a game of failure and redemption, of patience and explosion. I grew up playing the game, competed at the Division I level at BYU, and I'll be a fan for life.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="stat-num">162</span><span class="stat-label">Games per Season</span></div>
+      <div class="stat-card"><span class="stat-num">30</span><span class="stat-label">MLB Teams</span></div>
+      <div class="stat-card"><span class="stat-num">108</span><span class="stat-label">Stitches on a Ball</span></div>
+      <div class="stat-card"><span class="stat-num">60.5</span><span class="stat-label">Ft: Pitcher's Mound</span></div>
+    </div>
+
+    <!-- TROUT SECTION -->
+    <a id="trout"></a>
+    <div id="trout-section">
+      <h2>Mike Trout: The Greatest of All Time</h2>
+      <p>
+        There are great baseball players. Then there is Mike Trout. The Los Angeles Angels center fielder is, by nearly every objective measure, the greatest baseball player of his generation — and arguably the greatest to ever play the game. His combination of elite hitting, elite defense, elite baserunning, and sustained dominance is virtually unmatched in the history of the sport.
+      </p>
+
+      <!-- First Trout photo -->
+      <img src="trout1.png" alt="Mike Trout batting for the LA Angels" class="baseball-img"/>
+      <p class="img-caption">Mike Trout — #27 for the Los Angeles Angels, locked in at the plate.</p>
+
+      <p>
+        Trout has won three MVP awards, finished top-2 in MVP voting nine times, and consistently posted WAR totals that put him among the all-time leaders. His career OPS+ sits above 170 — meaning he has been 70% better than the average MLB hitter for his entire career. That number is elite for a single season. Doing it for over a decade is historic.
+      </p>
+
+      <!-- ORDERED LIST with embedded UNORDERED LIST -->
+      <h3 style="color:var(--navy);margin-top:2rem;">Top 5 Reasons Trout is the GOAT</h3>
+      <ol class="reasons-list">
+        <li>
+          <strong>Historic WAR Production</strong>
+          <ul>
+            <li>Accumulated more WAR in his first 10 seasons than any player in MLB history</li>
+            <li>Regularly posts 8–10 WAR seasons, a benchmark for all-time greats</li>
+            <li>Puts him in conversations with Babe Ruth and Willie Mays</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Triple Threat: Hit, Field, Run</strong>
+          <ul>
+            <li>Multiple Gold Glove-caliber center fielder</li>
+            <li>Elite baserunner — stolen bases, routes, instincts</li>
+            <li>Career OPS+ over 170 for his full career</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Three MVP Awards</strong>
+          <ul>
+            <li>Won MVP in 2014, 2016, and 2019</li>
+            <li>Finished top-2 nine separate times</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Consistency Over a Decade</strong>
+          <ul>
+            <li>Sustained excellence across 12+ seasons</li>
+            <li>His peak is unmatched in the modern era</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Advanced Metrics All Point the Same Direction</strong>
+          <ul>
+            <li>OPS+, WAR, wRC+, DRS, BsR — every lens says the same thing</li>
+            <li>Scouts and analysts universally regard him as a generational talent</li>
+          </ul>
+        </li>
+      </ol>
+
+      <!-- Second Trout photo -->
+      <img src="trout2.png" alt="Mike Trout making a spectacular catch at the wall" class="baseball-img"/>
+      <p class="img-caption">Trout's defense was as elite as his bat — a true five-tool player.</p>
+
+    </div>
+
+    <!-- VIDEO SECTION -->
+    <a id="video"></a>
+    <h2 class="section-heading">Watch the GOAT</h2>
+    <p>This highlight reel captures what makes Mike Trout so special — his combination of raw power, speed, and baseball instincts that no other player in the modern era can match.</p>
+    <div class="video-wrapper">
+      <iframe
+        width="560" height="315"
+        src="https://www.youtube.com/embed/3pJNTJfDh90?si=Zp465wDMnNzhQ-QH"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="img-caption">Mike Trout career highlight reel — see why he's the GOAT.</p>
+
+    <!-- TABLEAU SECTION -->
+    <a id="tableau"></a>
+    <h2 class="section-heading">Mike Trout Stats — Interactive Dashboard</h2>
+    <p>The interactive dashboard below shows Mike Trout's career statistics in depth. Click, filter, and explore the data to see just how dominant his career has been.</p>
+    <div class="tableau-wrapper">
+      <div class='tableauPlaceholder' id='viz1776797990815' style='position: relative'>
+        <noscript>
+          <a href='#'>
+            <img alt='Dashboard 1' src='https://public.tableau.com/static/images/Mi/MikeTroutStats/Dashboard1/1_rss.png' style='border: none'/>
+          </a>
+        </noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F'/>
+          <param name='embed_code_version' value='3'/>
+          <param name='site_root' value=''/>
+          <param name='name' value='MikeTroutStats/Dashboard1'/>
+          <param name='tabs' value='no'/>
+          <param name='toolbar' value='yes'/>
+          <param name='static_image' value='https://public.tableau.com/static/images/Mi/MikeTroutStats/Dashboard1/1.png'/>
+          <param name='animate_transition' value='yes'/>
+          <param name='display_static_image' value='yes'/>
+          <param name='display_spinner' value='yes'/>
+          <param name='display_overlay' value='yes'/>
+          <param name='display_count' value='yes'/>
+          <param name='language' value='en-US'/>
+        </object>
+      </div>
+      <script type='text/javascript'>
+        var divElement = document.getElementById('viz1776797990815');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+        if (divElement.offsetWidth > 800) {
+          vizElement.style.width = '1000px'; vizElement.style.height = '827px';
+        } else if (divElement.offsetWidth > 500) {
+          vizElement.style.width = '1000px'; vizElement.style.height = '827px';
+        } else {
+          vizElement.style.width = '100%'; vizElement.style.height = '1227px';
+        }
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+      </script>
+    </div>
+    <p class="img-caption">Live interactive Tableau dashboard — Mike Trout career statistics.</p>
+
+    <!-- MY STORY -->
+    <h2 class="section-heading">My Baseball Story</h2>
+    <p>I grew up playing baseball in Southern California — the same region that produced Mike Trout himself. The game shaped who I am: the discipline, the resilience in failure, the trust in teammates. I was fortunate enough to compete at the Division I level for BYU, which taught me what it means to prepare, compete, and fight for something bigger than yourself.</p>
+    <p>Baseball gave me the mental tools I use every day in business — the ability to analyze situations quickly, trust a process even when outcomes are uncertain, and stay locked in over a long season (or a long deal timeline).</p>
+
+    <!-- LINK TO GAME -->
+    <div style="text-align:center;margin:3rem 0;padding:2.5rem;background:var(--navy);border-radius:4px;">
+      <h2 style="color:#fff;font-family:'Oswald',sans-serif;font-size:2rem;">Play Baseball Pong!</h2>
+      <p style="color:rgba(255,255,255,.75);margin-bottom:1.5rem;">Bats vs. baseballs — can you win?</p>
+      <a href="game.html" style="background:var(--red);color:#fff;padding:1rem 2.5rem;border-radius:3px;font-weight:bold;font-size:1.1rem;font-family:Arial,sans-serif;letter-spacing:1px;text-decoration:none;">Play Now</a>
+    </div>
+
+  </div>
+
+  <div id="site-footer">
+    <p>© 2026 Trevor Doney · <a href="index.html">Back to Home</a> · <a href="resume.html">Resume</a></p>
+  </div>
+
+</body>
+</html>

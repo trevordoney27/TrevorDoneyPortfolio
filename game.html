@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Baseball Pong — Trevor Doney</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0a0f1e;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+    nav {
+      width: 100%;
+      background: #003263;
+      border-bottom: 3px solid #BA0021;
+      padding: .8rem 2rem;
+      display: flex; gap: 2rem;
+    }
+    nav a { color: rgba(255,255,255,.8); font-size: .85rem; font-weight: bold; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+    nav a:hover { color: #C4A35A; }
+
+    h1 {
+      font-size: 2rem;
+      margin: 1.5rem 0 .3rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    h1 span { color: #BA0021; }
+
+    .score-board {
+      display: flex;
+      gap: 3rem;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .score-player { color: #C4A35A; }
+    .score-ai { color: #BA0021; }
+    .score-label { font-size: .7rem; color: rgba(255,255,255,.5); letter-spacing: 2px; text-transform: uppercase; text-align: center; }
+
+    #gameCanvas {
+      border: 3px solid #C4A35A;
+      border-radius: 4px;
+      background: #0d1a2e;
+      display: block;
+      cursor: none;
+    }
+
+    .controls {
+      margin-top: 1rem;
+      font-size: .82rem;
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      line-height: 1.9;
+    }
+    .controls strong { color: #C4A35A; }
+
+    #overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10,15,30,.85);
+      border-radius: 2px;
+    }
+    #overlay h2 { font-size: 2rem; margin-bottom: .5rem; color: #C4A35A; letter-spacing: 2px; }
+    #overlay p { color: rgba(255,255,255,.7); margin-bottom: 1.5rem; font-size: .95rem; }
+    .start-btn {
+      background: #BA0021;
+      color: #fff;
+      border: none;
+      padding: .9rem 2.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background .2s;
+    }
+    .start-btn:hover { background: #9a001a; }
+
+    .canvas-wrap { position: relative; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="baseball.html">Baseball</a>
+    <a href="#">Pong</a>
+  </nav>
+
+  <h1>Baseball <span>Pong</span></h1>
+
+  <div class="score-board">
+    <div>
+      <div class="score-label">You</div>
+      <div class="score-player" id="scorePlayer">0</div>
+    </div>
+    <div style="color:rgba(255,255,255,.3);font-size:1.5rem;align-self:center;">—</div>
+    <div>
+      <div class="score-label">CPU</div>
+      <div class="score-ai" id="scoreAI">0</div>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="700" height="450"></canvas>
+    <div id="overlay">
+      <h2>PLAY BALL!</h2>
+      <p>Move your bat with the mouse (or finger on mobile).<br>First to 7 wins the game!</p>
+      <button class="start-btn" onclick="startGame()">Start Game</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <strong>Move mouse</strong> up/down to control your bat &nbsp;·&nbsp; <strong>First to 7</strong> wins
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+
+    const W = canvas.width, H = canvas.height;
+    const BAT_W = 14, BAT_H = 80;
+    const BALL_R = 12;
+    const WIN_SCORE = 7;
+
+    let gameRunning = false;
+    let playerScore = 0, aiScore = 0;
+    let animId;
+
+    // Game objects
+    let player = { x: 20, y: H/2 - BAT_H/2, w: BAT_W, h: BAT_H };
+    let ai = { x: W - 20 - BAT_W, y: H/2 - BAT_H/2, w: BAT_W, h: BAT_H };
+    let ball = { x: W/2, y: H/2, vx: 0, vy: 0, r: BALL_R };
+    let mouseY = H/2;
+    let gameStarted = false;
+
+    // Stitches pattern for baseball
+    function drawBall(x, y, r) {
+      // White ball
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#f5f5f0';
+      ctx.fill();
+      ctx.strokeStyle = '#ddd';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Red stitches
+      ctx.strokeStyle = '#cc0000';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(x - r*0.25, y, r*0.55, -Math.PI*0.6, Math.PI*0.6);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x + r*0.25, y, r*0.55, Math.PI - Math.PI*0.6, Math.PI + Math.PI*0.6);
+      ctx.stroke();
+
+      // Stitch marks
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(x - r*0.12, y + i * r*0.3);
+        ctx.lineTo(x + r*0.12, y + i * r*0.3);
+        ctx.stroke();
+      }
+    }
+
+    // Draw baseball bat (rotated rectangle with grip)
+    function drawBat(x, y, w, h, flipped) {
+      ctx.save();
+      // Bat body - wood colored
+      const grad = ctx.createLinearGradient(x, y, x + w, y);
+      grad.addColorStop(0, '#8B4513');
+      grad.addColorStop(0.5, '#CD853F');
+      grad.addColorStop(1, '#8B4513');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      // Taper the bat
+      if (!flipped) {
+        ctx.moveTo(x, y + h * 0.15);
+        ctx.lineTo(x + w, y);
+        ctx.lineTo(x + w, y + h);
+        ctx.lineTo(x, y + h * 0.85);
+      } else {
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + w, y + h * 0.15);
+        ctx.lineTo(x + w, y + h * 0.85);
+        ctx.lineTo(x, y + h);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#5C3317';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Grip tape
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      const gripY = flipped ? y + h*0.65 : y + h*0.15;
+      ctx.fillRect(x, gripY, w, h*0.2);
+
+      ctx.restore();
+    }
+
+    function drawField() {
+      // Background - dark field
+      ctx.fillStyle = '#0d1a2e';
+      ctx.fillRect(0, 0, W, H);
+
+      // Grass texture lines
+      ctx.strokeStyle = 'rgba(20,60,30,.15)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < W; i += 30) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, H);
+        ctx.stroke();
+      }
+
+      // Center line dashes
+      ctx.strokeStyle = 'rgba(255,255,255,.08)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([15, 15]);
+      ctx.beginPath();
+      ctx.moveTo(W/2, 0);
+      ctx.lineTo(W/2, H);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Center circle
+      ctx.beginPath();
+      ctx.arc(W/2, H/2, 50, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(255,255,255,.06)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Top/bottom borders
+      ctx.fillStyle = '#BA0021';
+      ctx.fillRect(0, 0, W, 4);
+      ctx.fillRect(0, H-4, W, 4);
+    }
+
+    function resetBall(dir) {
+      ball.x = W/2;
+      ball.y = H/2;
+      const speed = 5;
+      const angle = (Math.random() * 0.6 - 0.3);
+      ball.vx = dir * speed * Math.cos(angle);
+      ball.vy = speed * Math.sin(angle);
+    }
+
+    function update() {
+      // Move player bat
+      player.y = mouseY - BAT_H/2;
+      player.y = Math.max(0, Math.min(H - BAT_H, player.y));
+
+      // AI tracking
+      const aiCenter = ai.y + BAT_H/2;
+      const diff = ball.y - aiCenter;
+      const aiSpeed = 4.5 + (playerScore + aiScore) * 0.15;
+      if (Math.abs(diff) > 5) {
+        ai.y += diff > 0 ? Math.min(aiSpeed, diff) : Math.max(-aiSpeed, diff);
+      }
+      ai.y = Math.max(0, Math.min(H - BAT_H, ai.y));
+
+      // Move ball
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      // Top/bottom bounce
+      if (ball.y - ball.r <= 4) { ball.y = ball.r + 4; ball.vy = Math.abs(ball.vy); }
+      if (ball.y + ball.r >= H - 4) { ball.y = H - ball.r - 4; ball.vy = -Math.abs(ball.vy); }
+
+      // Player bat collision
+      if (ball.x - ball.r <= player.x + player.w &&
+          ball.x + ball.r >= player.x &&
+          ball.y >= player.y && ball.y <= player.y + player.h &&
+          ball.vx < 0) {
+        ball.vx = Math.abs(ball.vx) * 1.05;
+        const hitPos = (ball.y - (player.y + player.h/2)) / (player.h/2);
+        ball.vy = hitPos * 6;
+        ball.x = player.x + player.w + ball.r;
+      }
+
+      // AI bat collision
+      if (ball.x + ball.r >= ai.x &&
+          ball.x - ball.r <= ai.x + ai.w &&
+          ball.y >= ai.y && ball.y <= ai.y + ai.h &&
+          ball.vx > 0) {
+        ball.vx = -Math.abs(ball.vx) * 1.05;
+        const hitPos = (ball.y - (ai.y + ai.h/2)) / (ai.h/2);
+        ball.vy = hitPos * 6;
+        ball.x = ai.x - ball.r;
+      }
+
+      // Speed cap
+      const maxSpeed = 14;
+      const speed = Math.sqrt(ball.vx*ball.vx + ball.vy*ball.vy);
+      if (speed > maxSpeed) { ball.vx = (ball.vx/speed)*maxSpeed; ball.vy = (ball.vy/speed)*maxSpeed; }
+
+      // Score
+      if (ball.x - ball.r < 0) {
+        aiScore++;
+        document.getElementById('scoreAI').textContent = aiScore;
+        if (aiScore >= WIN_SCORE) { endGame('CPU'); return; }
+        resetBall(1);
+      }
+      if (ball.x + ball.r > W) {
+        playerScore++;
+        document.getElementById('scorePlayer').textContent = playerScore;
+        if (playerScore >= WIN_SCORE) { endGame('YOU'); return; }
+        resetBall(-1);
+      }
+    }
+
+    function draw() {
+      drawField();
+      drawBat(player.x, player.y, player.w, player.h, false);
+      drawBat(ai.x, ai.y, ai.w, ai.h, true);
+      drawBall(ball.x, ball.y, ball.r);
+
+      // Score display on canvas
+      ctx.font = 'bold 28px Arial';
+      ctx.fillStyle = 'rgba(255,255,255,.15)';
+      ctx.textAlign = 'center';
+      ctx.fillText(playerScore, W/4, 45);
+      ctx.fillText(aiScore, 3*W/4, 45);
+    }
+
+    function gameLoop() {
+      update();
+      draw();
+      animId = requestAnimationFrame(gameLoop);
+    }
+
+    function startGame() {
+      playerScore = 0;
+      aiScore = 0;
+      document.getElementById('scorePlayer').textContent = '0';
+      document.getElementById('scoreAI').textContent = '0';
+      overlay.style.display = 'none';
+      resetBall(Math.random() > 0.5 ? 1 : -1);
+      if (animId) cancelAnimationFrame(animId);
+      gameLoop();
+      gameRunning = true;
+    }
+
+    function endGame(winner) {
+      cancelAnimationFrame(animId);
+      gameRunning = false;
+      draw();
+      overlay.style.display = 'flex';
+      overlay.innerHTML = `
+        <h2>${winner === 'YOU' ? 'YOU WIN!' : 'CPU WINS'}</h2>
+        <p style="font-size:1.1rem;margin-bottom:.5rem;">${winner === 'YOU' ? 'Nice bat work!' : 'The CPU was on a hot streak.'}</p>
+        <p style="margin-bottom:1.5rem;">Final: <strong style="color:#C4A35A;">${playerScore}</strong> — <strong style="color:#BA0021;">${aiScore}</strong></p>
+        <button class="start-btn" onclick="startGame()">Play Again</button>
+      `;
+    }
+
+    // Mouse control
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouseY = e.clientY - rect.top;
+    });
+
+    // Touch control
+    canvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      mouseY = e.touches[0].clientY - rect.top;
+    }, { passive: false });
+
+    // Initial draw
+    drawField();
+    drawBat(player.x, player.y, player.w, player.h, false);
+    drawBat(ai.x, ai.y, ai.w, ai.h, true);
+    drawBall(W/2, H/2, BALL_R);
+  </script>
+</body>
+</html>
